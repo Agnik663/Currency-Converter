@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz@9..40&family=Dela+Gothic+One&family=Outfit&family=Permanent+Marker&family=Playwrite+CU+Guides&family=Playwrite+NO:wght@100..400&family=Quicksand&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
+
+
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+body{
+   font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background:linear-gradient(120deg,rgba(34, 105, 34, 0.471),white);
+}
+
+.container{
+    border-radius: 5px;
+    border: 3px solid rgb(250, 252, 253);
+    text-align: center;
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+    background:transparent;
+     justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 600;
+    background-color: white;
+}
+.dropdown{
+    display: flex;
+    gap: 5px;
+    flex-direction: row;
+}
+h2{
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 12px;
+}
+
+
+select{
+        width: 150px;
+        height: 25px;
+        margin: 10px;
+        font-weight: 800;
+        border-radius: 10px;
+}
+
+.forimg{
+    /* margin-left: 95px; */
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.swap{
+    margin-top: 10px;
+    height: 40px;
+    width: 40px;
+    border: 2px solid rgb(161, 212, 250);
+    border-radius:50%;
+
+}
+button{
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    padding: 12px;
+    margin-bottom: 15px;
+    width: 100%;
+    border: none;
+    background-color: rgba(42, 109, 48, 0.618);
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: 600;
+}
+button:hover{
+    scale:calc(1.03);
+}
+img{
+    height: 100%;
+}
+.image{
+    height: 40px;
+}
+.countryimg{
+ height: 100%;
+}
+.fnlmsg{
+    margin-left: 25px;
+    font-weight: 500;
+    font-size: 17px;
+    margin-bottom: 20px;
+    text-align: center;
+    display: none;
+}
+p{
+    margin-left: 15px;
+}
+
