@@ -61,11 +61,11 @@ const countryList = {
   ISK: "IS"
 };
 
-let frm = "USD";
-let to = "INR";
+let frm = "USD";//initial value
+let to = "INR";//initial value
 
 
-function populateDropdown(select, defaultCurrency) {
+function populateDropdown(select, defaultCurrency) {//making drop down options
     for (let currency in countryList) {
         let option = document.createElement("option");
 
@@ -80,8 +80,8 @@ function populateDropdown(select, defaultCurrency) {
     }
 }
 
-populateDropdown(select_country1, "USD");
-populateDropdown(select_country2, "INR");
+populateDropdown(select_country1, "USD");//to make it default value
+populateDropdown(select_country2, "INR");//to make it default value
 
 
 
@@ -97,47 +97,61 @@ function updateCountry(select, img, textClass, isFrom) {
 
     document.querySelector(textClass).textContent = currency;
 
-    if (isFrom)
+    if (isFrom){
         frm = currency;
-    else
+    }
+    else{
         to = currency;
+    }
 }
 
 updateCountry(select_country1, flag1, ".frmcntry", true);
 updateCountry(select_country2, flag2, ".tocntry", false);
 
-select_country1.addEventListener("change", () =>
+select_country1.addEventListener("change", ()=>{
     updateCountry(select_country1, flag1, ".frmcntry", true)
-);
+});
 
-select_country2.addEventListener("change", () =>
+select_country2.addEventListener("change", ()=>{
     updateCountry(select_country2, flag2, ".tocntry", false)
-);
+});
 
 
-form.addEventListener("submit", e => e.preventDefault());
+form.addEventListener("submit", (e)=>{
+e.preventDefault();//stopping the form from reloading page
+} );
 
 
 
 swap.addEventListener("click", () => {
+
 
     // Swap selected options
     let temp = select_country1.selectedIndex;
     select_country1.selectedIndex = select_country2.selectedIndex;
     select_country2.selectedIndex = temp;
 
-    // Trigger the change events so frm and to are updated
-    select_country1.dispatchEvent(new Event("change"));
-    select_country2.dispatchEvent(new Event("change"));
+    frm = select_country2.options[select_country1.selectedIndex].text;//latest from country afterswapping
+    to = select_country1.options[select_country2.selectedIndex].text;//latest to country afterswapping
+
+    document.querySelector(".frmcntry").textContent = frm;
+    document.querySelector(".tocntry").textContent = to;
+
+    //flag swapping
+    updateCountry(select_country1, flag1, ".frmcntry", true)
+    updateCountry(select_country2, flag2, ".tocntry", false)
+    
+     //so that we have to click the button again
+    document.querySelector(".fnlmsg").style.display = "none";
 
 });
 
 
-button.addEventListener("click", async () => {
+button.addEventListener("click", async()=>{//async function
 
     // Always read the current dropdown values
-    frm = select_country1.options[select_country1.selectedIndex].text;
-    to = select_country2.options[select_country2.selectedIndex].text;
+    frm = select_country1.options[select_country1.selectedIndex].text;//currrent select value
+    to = select_country2.options[select_country2.selectedIndex].text;//currrent select value
 
     if (frm === to) {
         alert("Please select two different currencies.");
@@ -145,18 +159,18 @@ button.addEventListener("click", async () => {
     }
 
     try {
-        const response = await fetch(
-            `https://api.frankfurter.dev/v1/latest?from=${frm}&to=${to}`
+        const response = await fetch(//api call
+            `https://v6.exchangerate-api.com/v6/ebd9e730bbede476836dc5b1/pair/${frm}/${to}`
         );
 
-        if (!response.ok) {
-            throw new Error("API Error");
-        }
+        
 
         const data = await response.json();
-
-        document.querySelector(".value").textContent = data.rates[to];
-        document.querySelector(".fnlmsg").style.display = "block";
+        // console.log(frm)
+        // console.log(to)
+        // console.log(data);
+        document.querySelector(".value").textContent = data.conversion_rate;
+        document.querySelector(".fnlmsg").style.display = "initial";
 
     } catch (err) {
         console.log(err);
